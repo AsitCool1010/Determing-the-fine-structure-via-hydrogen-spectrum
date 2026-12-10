@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Lab | Fine Structure Constant</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;font-family:Arial,sans-serif;color:#333;background:#fff}
+.header{height:110px;display:flex;align-items:center;padding:0 35px;border-bottom:8px solid #f47721}
+.menu{font-size:32px;color:#777;cursor:pointer;margin-right:45px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{font-size:45px}
+.logo-text{font-size:30px;color:#3987a8}
+.logo-text span{color:#82b64b}
+.logo small{display:block;font-size:12px;color:#777;margin-top:5px}
+.breadcrumb{padding:30px;font-size:25px;color:#5388a5}
+.breadcrumb span{margin:0 10px}
+.container{display:flex;min-height:calc(100vh - 180px)}
+.sidebar{width:230px;min-width:230px;border-right:1px solid #ddd;padding:15px 0}
+.sidebar a{display:block;padding:15px 25px;text-decoration:none;color:#526779;font-size:19px;font-weight:bold;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{color:#ed782c;background:#fff8f2}
+.content{flex:1;min-width:0;padding:45px;background:#fff}
+.content h1{text-align:right;color:#4d9ab9;font-size:32px;font-weight:400;padding-bottom:20px;border-bottom:1px solid #ddd;margin-bottom:20px}
+.content h2{font-size:23px;font-weight:400;margin-top:28px;color:#333;border-bottom:1px solid #ddd;padding-bottom:10px}
+.content p{font-size:18px;line-height:1.8;margin-top:18px}
+.content ul{margin:18px 0 0 28px;line-height:2;font-size:17px}
+.page-section{display:none;width:100%}
+.page-section.active{display:block}
+.simulation-button,.quiz-btn{display:inline-block;margin-top:22px;padding:13px 25px;background:#f47721;color:white;text-decoration:none;border:0;border-radius:4px;font-size:16px;cursor:pointer}
+.simulation-button:hover,.submit-btn:hover{background:#d96116}
+.quiz-question{margin-top:25px;padding-bottom:20px;border-bottom:1px solid #eee}
+.question-title{font-size:18px;font-weight:bold;margin-bottom:12px}
+.quiz-option{display:flex;align-items:center;gap:12px;padding:10px 15px;margin:8px 0;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:16px}
+.quiz-option:hover{background:#f8fbfd;border-color:#4d9ab9}
+.quiz-option input{cursor:pointer}
+.quiz-option.correct{background:#e8f5e9;border-color:#4caf50;color:#1b5e20;font-weight:bold}
+.quiz-option.incorrect{background:#ffebee;border-color:#f44336;color:#b71c1c}
+.explanation{display:none;margin-top:12px;padding:14px;background:#f4f9fb;border-left:4px solid #4d9ab9;line-height:1.6}
+.explanation.show{display:block}
+.quiz-actions{display:flex;gap:12px;flex-wrap:wrap}
+.submit-btn{background:#f47721;color:#fff}
+.reset-btn{background:#ddd;color:#333}
+.score-box{display:none;margin-top:20px;padding:16px;background:#eef7fa;border:1px solid #4d9ab9;border-radius:6px;font-size:20px;font-weight:bold;color:#2c5e73}
+.score-box.show{display:block}
+.footer{padding:20px;text-align:center;color:#777;border-top:1px solid #ddd;font-size:14px}
+.container.sidebar-hidden .sidebar{display:none}
+.container.sidebar-hidden .content{width:100%}
+.reference-link{color:#3987a8}
+.info-box{margin-top:20px;padding:18px;background:#f4f9fb;border-left:4px solid #4d9ab9;line-height:1.8}
+@media(max-width:900px){
+.sidebar{width:190px;min-width:190px}
+.content{padding:30px 22px}
+.content h1{font-size:27px}
+}
+@media(max-width:600px){
+.header{height:85px;padding:10px 15px}
+.menu{font-size:26px;margin-right:18px}
+.logo-icon{font-size:34px}
+.logo-text{font-size:22px}
+.breadcrumb{font-size:14px;padding:20px 10px}
+.container{flex-direction:row}
+.sidebar{width:120px;min-width:120px}
+.sidebar a{font-size:13px;padding:13px 8px}
+.content{padding:22px 12px}
+.content h1{font-size:21px}
+.content h2{font-size:18px}
+.content p,.question-title{font-size:15px}
+.quiz-option{font-size:13px;padding:8px}
+.content ul{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="menu" onclick="toggleSidebar()">☰</div>
+    <div class="logo">
+        <div class="logo-icon">⚛️</div>
+        <div>
+            <div class="logo-text">Virtual <span>Labs</span></div>
+            <small>An Educational Virtual Laboratory</small>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    Physical Sciences <span>❯</span>
+    Atomic Physics <span>❯</span>
+    Experiments
+</div>
+
+<div class="container" id="mainContainer">
+
+<nav class="sidebar">
+    <a class="active" onclick="showPage('aim',this)">Aim</a>
+    <a onclick="showPage('theory',this)">Theory</a>
+    <a onclick="showPage('pretest',this)">Pretest</a>
+    <a onclick="showPage('procedure',this)">Procedure</a>
+    <a onclick="showPage('simulation',this)">Simulation</a>
+    <a onclick="showPage('posttest',this)">Posttest</a>
+    <a onclick="showPage('references',this)">References</a>
+    <a onclick="showPage('feedback',this)">Feedback</a>
+</nav>
+
+<main class="content">
+
+<!-- AIM -->
+<section id="aim" class="page-section active">
+    <h1>Determining the Fine Structure Constant Using the Hydrogen Spectrum</h1>
+
+    <h2>Aim</h2>
+    <p>
+        To determine the fine structure constant (α) by studying the
+        fine structure splitting of spectral energy levels in the
+        hydrogen atom.
+    </p>
+
+    <h2>About the Experiment</h2>
+    <p>
+        The hydrogen atom produces a line spectrum when an electron
+        moves from a higher energy level to a lower energy level.
+        According to the Dirac theory, relativistic effects and
+        electron spin produce small corrections to the energy levels.
+        These corrections are known as fine structure.
+    </p>
+
+    <p>
+        By studying the fine structure splitting in the hydrogen
+        spectrum, we can understand the role of the fine structure
+        constant in atomic physics.
+    </p>
+
+    <div class="info-box">
+        <strong>Accepted reference value:</strong><br>
+        Fine structure constant:
+        α ≈ 0.0072973525643<br>
+        Inverse fine structure constant:
+        1/α ≈ 137.035999177
+    </div>
+</section>
+
+<!-- THEORY -->
+<section id="theory" class="page-section">
+    <h1>Theory</h1>
+
+    <h2>1. Hydrogen Spectrum</h2>
+    <p>
+        Hydrogen is the simplest atom. It contains one proton in
+        its nucleus and one electron around the nucleus. When the
+        electron changes its energy level, it absorbs or emits
+        electromagnetic radiation of a particular wavelength.
+    </p>
+
+    <h2>2. Fine Structure</h2>
+    <p>
+        Fine structure is the small splitting of atomic spectral
+        energy levels. It occurs mainly due to relativistic
+        corrections to electron motion, spin-orbit interaction
+        and the Darwin term.
+    </p>
+
+    <h2>3. Fine Structure Constant</h2>
+    <p>
+        The fine structure constant is a dimensionless fundamental
+        constant that describes the strength of electromagnetic
+        interaction between charged particles.
+    </p>
+
+    <div class="info-box">
+        <strong>Formula:</strong><br>
+        α = e² / (4πε₀ℏc)<br><br>
+        Where:<br>
+        e = elementary electric charge<br>
+        ε₀ = permittivity of free space<br>
+        ℏ = reduced Planck constant<br>
+        c = speed of light
+    </div>
+
+    <h2>4. Fine Structure Energy Correction</h2>
+    <p>
+        In the leading relativistic approximation for hydrogen,
+        the fine structure correction can be expressed as:
+    </p>
+
+    <div class="info-box">
+        ΔE<sub>nj</sub> =
+        (m<sub>e</sub>c²α⁴ / 2n³)
+        [3/(4n) − 1/(j + 1/2)]
+        <br><br>
+        Here n is the principal quantum number and j is the
+        total angular momentum quantum number.
+    </div>
+
+    <h2>5. Importance</h2>
+    <ul>
+        <li>Helps understand atomic energy levels.</li>
+        <li>Explains the small splitting of hydrogen spectral lines.</li>
+        <li>Demonstrates relativistic effects in atoms.</li>
+        <li>Provides information about a fundamental physical constant.</li>
+    </ul>
+</section>
+
+<!-- PRETEST -->
+<section id="pretest" class="page-section">
+    <h1>Pretest</h1>
+    <h2>Test Your Knowledge</h2>
+    <p>Choose the correct answer for each question.</p>
+
+    <form id="pretest-form"></form>
+    <div class="quiz-actions">
+        <button class="quiz-btn submit-btn" type="button"
+        onclick="submitQuiz('pretest-form','pretest-score')">
+        Submit Pretest</button>
+
+        <button class="quiz-btn reset-btn" type="button"
+        onclick="resetQuiz('pretest-form','pretest-score')">
+        Reset</button>
+    </div>
+    <div id="pretest-score" class="score-box"></div>
+</section>
+
+<!-- PROCEDURE -->
+<section id="procedure" class="page-section">
+    <h1>Procedure</h1>
+    <h2>Experimental Steps</h2>
+    <ul>
+        <li>Open the hydrogen fine structure virtual simulation.</li>
+        <li>Study the hydrogen atom and its electron energy levels.</li>
+        <li>Select the required spectral transition.</li>
+        <li>Observe the spectral lines and fine structure splitting.</li>
+        <li>Study the energy difference between the split levels.</li>
+        <li>Use the theoretical relation to understand the dependence on α.</li>
+        <li>Compare the result with the accepted reference value.</li>
+        <li>Record and analyze the observations.</li>
+    </ul>
+
+    <h2>Observation</h2>
+    <p>
+        The hydrogen spectral lines show small energy differences
+        due to fine structure effects. These differences are related
+        to the fourth power of the fine structure constant in the
+        leading fine structure energy correction.
+    </p>
+</section>
+
+<!-- SIMULATION -->
+<section id="simulation" class="page-section">
+    <h1>Simulation</h1>
+    <h2>Hydrogen Fine Structure Virtual Laboratory</h2>
+
+    <p>
+        This simulation helps students explore hydrogen energy levels,
+        spectral transitions and fine structure splitting.
+    </p>
+
+    <p>
+        Click the button below to open the interactive 3D laboratory.
+    </p>
+
+    <a href="./simulation/lab.html" class="simulation-button">
+        Start 3D Simulation →
+    </a>
+
+    <div class="info-box">
+        <strong>Note:</strong> Make sure your 3D simulation file is
+        saved at <code>simulation/lab.html</code>. If your actual
+        simulation file is located elsewhere, update the link above.
+    </div>
+</section>
+
+<!-- POSTTEST -->
+<section id="posttest" class="page-section">
+    <h1>Posttest</h1>
+    <h2>Evaluate Your Understanding</h2>
+    <p>Answer these questions after completing the experiment.</p>
+
+    <form id="posttest-form"></form>
+    <div class="quiz-actions">
+        <button class="quiz-btn submit-btn" type="button"
+        onclick="submitQuiz('posttest-form','posttest-score')">
+        Submit Posttest</button>
+
+        <button class="quiz-btn reset-btn" type="button"
+        onclick="resetQuiz('posttest-form','posttest-score')">
+        Reset</button>
+    </div>
+    <div id="posttest-score" class="score-box"></div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" class="page-section">
+    <h1>References</h1>
+
+    <h2>Reference Books</h2>
+    <ul>
+        <li>Introduction to Quantum Mechanics – David J. Griffiths.</li>
+        <li>Modern Physics – Arthur Beiser.</li>
+        <li>Concepts of Modern Physics – Arthur Beiser.</li>
+    </ul>
+
+    <h2>Online Study Materials and Research References</h2>
+    <ul>
+        <li>
+            CODATA Recommended Values of the Fundamental Physical Constants –
+            <a class="reference-link"
+            href="https://physics.nist.gov/cuu/Constants/"
+            target="_blank" rel="noopener">
+            NIST Fundamental Physical Constants
+            </a>
+        </li>
+
+        <li>
+            Atomic Spectra Database –
+            <a class="reference-link"
+            href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html"
+            target="_blank" rel="noopener">
+            NIST Atomic Spectra Database
+            </a>
+        </li>
+
+        <li>
+            CODATA 2022 Recommended Values –
+            <a class="reference-link"
+            href="https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf"
+            target="_blank" rel="noopener">
+            NIST / Reviews of Modern Physics
+            </a>
+        </li>
+
+        <li>
+            Hydrogen Atom –
+            <a class="reference-link"
+            href="https://openstax.org/books/university-physics-volume-3/pages/8-3-the-hydrogen-atom"
+            target="_blank" rel="noopener">
+            OpenStax University Physics
+            </a>
+        </li>
+    </ul>
+
+    <h2>Learning Outcomes</h2>
+    <ul>
+        <li>Understand the hydrogen atomic spectrum.</li>
+        <li>Explain the meaning of fine structure.</li>
+        <li>Understand the fine structure constant.</li>
+        <li>Identify the causes of fine structure splitting.</li>
+        <li>Understand the role of relativistic corrections.</li>
+        <li>Study the relationship between energy splitting and α.</li>
+        <li>Compare theoretical and reference values.</li>
+    </ul>
+
+    <h2>Experiment Information</h2>
+    <ul>
+        <li>Experiment Title: Determining the Fine Structure Constant Using the Hydrogen Spectrum</li>
+        <li>Subject: Modern Physics / Atomic Physics</li>
+        <li>Experiment Type: Virtual 3D Laboratory</li>
+    </ul>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="page-section">
+    <h1>Feedback</h1>
+    <h2>Experiment Feedback</h2>
+    <p>Thank you for using this Virtual Lab experiment.</p>
+    <p>Your feedback helps improve the learning experience.</p>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+    Virtual Labs | Hydrogen Fine Structure Experiment
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(pageId, element) {
+    document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+    element.classList.add('active');
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// SIDEBAR TOGGLE
+function toggleSidebar() {
+    document.getElementById('mainContainer')
+        .classList.toggle('sidebar-hidden');
+}
+
+// PRETEST QUESTIONS
+const pretestQuestions = [
+{
+q:"1. What is the fine structure constant represented by?",
+o:["A) β","B) α","C) λ","D) γ"],
+a:1,
+e:"The fine structure constant is represented by the Greek letter alpha (α)."
+},
+{
+q:"2. What is the approximate value of the fine structure constant?",
+o:["A) 1/10","B) 1/50","C) 1/137","D) 1/1000"],
+a:2,
+e:"The fine structure constant is approximately 1/137. Its inverse is approximately 137.036."
+},
+{
+q:"3. Which atom is commonly used to study fine structure in a simple atomic system?",
+o:["A) Hydrogen","B) Uranium","C) Sodium chloride","D) Carbon dioxide"],
+a:0,
+e:"Hydrogen is the simplest atom and is widely used to study atomic energy levels and fine structure."
+},
+{
+q:"4. What is the hydrogen atom composed of?",
+o:["A) Two protons","B) One proton and one electron","C) One neutron only","D) Two electrons"],
+a:1,
+e:"A normal hydrogen-1 atom contains one proton and one electron."
+},
+{
+q:"5. What does fine structure refer to?",
+o:["A) Large splitting of nuclear levels","B) Small splitting of atomic spectral energy levels","C) Absorption of all light","D) Change in atomic mass"],
+a:1,
+e:"Fine structure is the small splitting of atomic energy levels due to relativistic and spin-related effects."
+},
+{
+q:"6. Which interaction is described by the fine structure constant?",
+o:["A) Gravitational interaction","B) Strong nuclear interaction","C) Electromagnetic interaction","D) Weak interaction only"],
+a:2,
+e:"The fine structure constant characterizes the strength of electromagnetic interaction."
+},
+{
+q:"7. Which of the following is a cause of atomic fine structure?",
+o:["A) Relativistic correction","B) Sound waves","C) Mechanical friction","D) Gravitational waves"],
+a:0,
+e:"Relativistic corrections to electron motion contribute to fine structure."
+},
+{
+q:"8. What happens when an electron moves from a higher energy level to a lower energy level?",
+o:["A) A photon is emitted","B) The proton disappears","C) The atom loses its nucleus","D) No energy change occurs"],
+a:0,
+e:"An electron emits a photon when it transitions from a higher energy state to a lower energy state."
+},
+{
+q:"9. Which quantity is the inverse of the fine structure constant?",
+o:["A) Approximately 13.7","B) Approximately 137","C) Approximately 1.37","D) Approximately 1370"],
+a:1,
+e:"The inverse fine structure constant is approximately 137.036."
+},
+{
+q:"10. Is the fine structure constant dimensionless?",
+o:["A) Yes","B) No, it is measured in metres","C) No, it is measured in seconds","D) No, it is measured in joules"],
+a:0,
+e:"The fine structure constant has no physical units; it is dimensionless."
+}
+];
+
+// POSTTEST QUESTIONS
+const posttestQuestions = [
+{
+q:"1. Which formula represents the fine structure constant?",
+o:["A) α = e²/(4πε₀ℏc)","B) α = mc²","C) α = hν","D) α = F/q"],
+a:0,
+e:"The fine structure constant is α = e²/(4πε₀ℏc)."
+},
+{
+q:"2. What is the approximate inverse value of α according to CODATA?",
+o:["A) 100.5","B) 137.036","C) 200.0","D) 13.7"],
+a:1,
+e:"The CODATA recommended inverse fine structure constant is approximately 137.035999177."
+},
+{
+q:"3. Which quantum number represents total electronic angular momentum?",
+o:["A) n","B) l","C) j","D) m only"],
+a:2,
+e:"The quantum number j represents the total angular momentum of the electron."
+},
+{
+q:"4. Which interaction between electron spin and orbital motion contributes to fine structure?",
+o:["A) Spin-orbit interaction","B) Sound interaction","C) Thermal interaction","D) Friction"],
+a:0,
+e:"Spin-orbit interaction is one of the contributions to atomic fine structure."
+},
+{
+q:"5. What is the principal quantum number represented by?",
+o:["A) n","B) α","C) ε","D) c"],
+a:0,
+e:"The principal quantum number n identifies the main energy level of an electron."
+},
+{
+q:"6. Which spectral series of hydrogen includes transitions ending at n = 2?",
+o:["A) Lyman series","B) Balmer series","C) Paschen series","D) Brackett series"],
+a:1,
+e:"The Balmer series consists of hydrogen transitions ending at the n = 2 energy level."
+},
+{
+q:"7. What is the role of the Darwin term in hydrogen fine structure?",
+o:["A) It is a quantum correction to the electron energy","B) It measures sound intensity","C) It measures atomic mass","D) It describes gravitational attraction"],
+a:0,
+e:"The Darwin term is a quantum relativistic correction contributing to the fine structure energy."
+},
+{
+q:"8. The leading fine structure energy correction depends on which power of α?",
+o:["A) α","B) α²","C) α³","D) α⁴"],
+a:3,
+e:"The leading fine structure correction to hydrogen energy levels is proportional to α⁴."
+},
+{
+q:"9. Which organization publishes recommended values of fundamental physical constants?",
+o:["A) NIST","B) FIFA","C) WHO only","D) NASA only"],
+a:0,
+e:"NIST publishes CODATA recommended values of fundamental physical constants."
+},
+{
+q:"10. Why is the fine structure constant important in atomic physics?",
+o:["A) It describes electromagnetic interaction strength","B) It measures the speed of sound","C) It measures atomic temperature","D) It gives the mass of a proton"],
+a:0,
+e:"The fine structure constant is a fundamental dimensionless measure of electromagnetic interaction strength."
+}
+];
+
+// CREATE QUIZ QUESTIONS
+function createQuiz(formId, questions, prefix) {
+    const form = document.getElementById(formId);
+
+    questions.forEach((question,index) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-question';
+        div.dataset.answer = question.a;
+
+        let html = `<div class="question-title">${question.q}</div>`;
+
+        question.o.forEach((option,i) => {
+            html += `
+            <label class="quiz-option">
+                <input type="radio" name="${prefix}_${index}" value="${i}">
+                ${option}
+            </label>`;
+        });
+
+        html += `
+        <div class="explanation">
+            <strong>Explanation:</strong> ${question.e}
+        </div>`;
+
+        div.innerHTML = html;
+        form.appendChild(div);
+    });
+}
+
+createQuiz('pretest-form',pretestQuestions,'pre');
+createQuiz('posttest-form',posttestQuestions,'post');
+
+// QUIZ EVALUATION
+function submitQuiz(formId,scoreBoxId) {
+    const form = document.getElementById(formId);
+    const questions = form.querySelectorAll('.quiz-question');
+    let score = 0;
+
+    questions.forEach(question => {
+        const correctAnswer = Number(question.dataset.answer);
+        const options = question.querySelectorAll('.quiz-option');
+        const selected = question.querySelector('input:checked');
+        const explanation = question.querySelector('.explanation');
+
+        options.forEach((option,index) => {
+            option.classList.remove('correct','incorrect');
+
+            if(index === correctAnswer) {
+                option.classList.add('correct');
+            }
+        });
+
+        if(selected) {
+            if(Number(selected.value) === correctAnswer) {
+                score++;
+            } else {
+                selected.closest('.quiz-option').classList.add('incorrect');
+            }
+        }
+
+        explanation.classList.add('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.textContent =
+        `Your Score: ${score} / ${questions.length}`;
+
+    scoreBox.classList.add('show');
+}
+
+// QUIZ RESET
+function resetQuiz(formId,scoreBoxId) {
+    const form = document.getElementById(formId);
+    form.reset();
+
+    form.querySelectorAll('.quiz-option').forEach(option => {
+        option.classList.remove('correct','incorrect');
+    });
+
+    form.querySelectorAll('.explanation').forEach(exp => {
+        exp.classList.remove('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.classList.remove('show');
+    scoreBox.textContent = '';
+}
+</script>
+
+</body>
+</html>

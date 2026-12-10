@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Regenerative Braking Lab</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <header class="brand">
+    <div class="logo">⚙</div>
+    <div>
+      <h2>VR Regenerative Braking Lab</h2>
+      <p>Indian EV Drive Cycle & Braking Optimization</p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h3>INDIAN EV & DRIVE CYCLE CONFIGURATION</h3>
+
+    <label>Indian EV Segment / Vehicle Mass</label>
+    <select id="vehicle">
+      <option value="1400,95">Tata Nexon EV (1,400 kg • 95 kW PMSM)</option>
+      <option value="1500,110">Mahindra XUV400 (1,500 kg • 110 kW PMSM)</option>
+      <option value="1235,55">Tata Tiago.ev (1,235 kg • 55 kW PMSM)</option>
+      <option value="8500,180">Electric City Bus (8,500 kg • 180 kW)</option>
+    </select>
+
+    <label>Indian Drive Cycle / Road Condition</label>
+    <select id="cycle">
+      <option value="MIDC">MIDC (Modified Indian Driving Cycle)</option>
+      <option value="CITY">Bengaluru City Traffic</option>
+      <option value="MONSOON">Monsoon / Wet Road</option>
+      <option value="GHATS">Hilly Ghats / Downhill</option>
+    </select>
+  </section>
+
+  <section class="control-section">
+    <h3>EXPERIMENT PARAMETERS</h3>
+
+    <div class="range-row">
+      <label>Initial Vehicle Speed (v₀):</label>
+      <output id="speedVal">72 km/h</output>
+    </div>
+    <input type="range" id="speed" min="0" max="140" value="72">
+
+    <div class="range-row">
+      <label>Braking Intensity / Pedal Demand:</label>
+      <output id="brakingVal">65 %</output>
+    </div>
+    <input type="range" id="braking" min="0" max="100" value="65">
+
+    <div class="range-row">
+      <label>Battery State of Charge (SoC):</label>
+      <output id="socVal">68 %</output>
+    </div>
+    <input type="range" id="soc" min="5" max="100" value="68">
+
+    <div class="range-row">
+      <label>Road Friction (μ):</label>
+      <output id="frictionVal">0.72</output>
+    </div>
+    <input type="range" id="friction" min="35" max="100" value="72">
+
+    <div class="scale">
+      <span>0.35 Monsoon</span>
+      <span>0.65 City</span>
+      <span>0.85 Dry</span>
+    </div>
+  </section>
+
+  <section class="control-section">
+    <h3>SIMULATION CONTROLS</h3>
+    <div class="button-grid">
+      <button id="pauseBtn" class="primary">Ⅱ Pause Braking</button>
+      <button id="resetBtn" class="secondary">Reset Lab</button>
+    </div>
+  </section>
+
+  <section class="control-section">
+    <h3>CAMERA CONTROLS</h3>
+    <div class="button-grid">
+      <button id="zoomIn" class="outline">Zoom In</button>
+      <button id="zoomOut" class="outline">Zoom Out</button>
+      <button id="rotateLeft" class="outline">Rotate Left</button>
+      <button id="rotateRight" class="outline">Rotate Right</button>
+    </div>
+  </section>
+
+  <section class="control-section">
+    <h3>RESULTS ANALYSIS</h3>
+    <button id="optimizeBtn" class="success full">
+      Optimize & Calculate
+    </button>
+    <button id="vrBtn" class="primary full">
+      Enter WebXR VR Mode
+    </button>
+
+    <div class="results">
+      <div><span>Recovered Energy</span><strong id="energyResult">— Wh</strong></div>
+      <div><span>Regenerative Torque</span><strong id="torqueResult">— Nm</strong></div>
+      <div><span>Mechanical Braking Share</span><strong id="mechanicalResult">— %</strong></div>
+    </div>
+  </section>
+</aside>
+
+<main class="workspace">
+  <div class="lab-title">
+    VR BRAKING DYNAMICS LAB — 3D INTERACTIVE TEST BENCH
+  </div>
+
+  <div class="component-tabs">
+    <span>1. Wheel & Rotor</span>
+    <span>2. Hydraulic Caliper</span>
+    <span>3. PMSM Motor</span>
+    <span>4. Bi-Dir Inverter</span>
+    <span>5. LFP Battery Pack</span>
+  </div>
+
+  <div id="scene"></div>
+
+  <div class="telemetry">
+    <span class="live-dot"></span>
+    <span id="telemetryText">System Ready • Waiting for simulation input</span>
+  </div>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
